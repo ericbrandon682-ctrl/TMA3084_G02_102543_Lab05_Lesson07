@@ -65,7 +65,7 @@ class _CarTablePageState extends State<CarTablePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Car Price Values')),
+      appBar: AppBar(title: const Text('Car Price List')),
       body: SingleChildScrollView(
         child: SingleChildScrollView(
           scrollDirection: Axis.horizontal,
