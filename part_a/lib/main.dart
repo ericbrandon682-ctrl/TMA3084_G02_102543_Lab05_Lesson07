@@ -7,10 +7,7 @@ import 'screen3.dart';
 import 'screen4.dart';
 
 void main() => runApp(
-  ChangeNotifierProvider(
-    create: (_) => TabModel(),
-    child: const MyApp(),
-  ),
+  ChangeNotifierProvider(create: (_) => TabModel(), child: const MyApp()),
 );
 
 class TabModel extends ChangeNotifier {
@@ -19,6 +16,7 @@ class TabModel extends ChangeNotifier {
   int get selectedIndex => _selectedIndex;
 
   void selectTab(int index) {
+    if (index == _selectedIndex) return;
     _selectedIndex = index;
     notifyListeners();
   }
