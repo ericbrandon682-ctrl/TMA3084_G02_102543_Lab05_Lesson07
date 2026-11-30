@@ -1,11 +1,26 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import 'screen1.dart';
 import 'screen2.dart';
 import 'screen3.dart';
 import 'screen4.dart';
 
-void main() => runApp(const MyApp());
+void main() => runApp(
+  ChangeNotifierProvider(create: (_) => TabModel(), child: const MyApp()),
+);
+
+class TabModel extends ChangeNotifier {
+  int _selectedIndex = 0;
+
+  int get selectedIndex => _selectedIndex;
+
+  void selectTab(int index) {
+    if (index == _selectedIndex) return;
+    _selectedIndex = index;
+    notifyListeners();
+  }
+}
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
@@ -21,15 +36,8 @@ class MyApp extends StatelessWidget {
   }
 }
 
-class MainPage extends StatefulWidget {
+class MainPage extends StatelessWidget {
   const MainPage({super.key});
-
-  @override
-  State<MainPage> createState() => _MainPageState();
-}
-
-class _MainPageState extends State<MainPage> {
-  int _selectedIndex = 0;
 
   static const List<Widget> _screens = [
     Screen1(),
@@ -40,21 +48,19 @@ class _MainPageState extends State<MainPage> {
 
   static const List<String> _titles = ['Home', 'Alarm', 'Business', 'School'];
 
-  void _onItemTapped(int index) {
-    setState(() => _selectedIndex = index);
-  }
-
   @override
   Widget build(BuildContext context) {
+    final selectedIndex = context.watch<TabModel>().selectedIndex;
+
     return Scaffold(
-      appBar: AppBar(title: Text(_titles[_selectedIndex])),
-      body: _screens[_selectedIndex],
+      appBar: AppBar(title: Text(_titles[selectedIndex])),
+      body: _screens[selectedIndex],
       bottomNavigationBar: BottomNavigationBar(
         // "fixed" keeps all four labels visible; the default "shifting"
         // type kicks in at 4+ items and hides labels/colours.
         type: BottomNavigationBarType.fixed,
-        currentIndex: _selectedIndex,
-        onTap: _onItemTapped,
+        currentIndex: selectedIndex,
+        onTap: (index) => context.read<TabModel>().selectTab(index),
         items: const [
           BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
           BottomNavigationBarItem(icon: Icon(Icons.alarm), label: 'Alarm'),
